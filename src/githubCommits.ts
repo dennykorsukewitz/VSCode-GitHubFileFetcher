@@ -8,7 +8,7 @@ export async function fetchLatestCommitSha(
     fetchOptions: RequestInit,
 ): Promise<string | undefined> {
 
-    let url = `https://api.github.com/repos/${ownerRepository}/commits?path=${filePath};sha=${branch}`;
+    let url = `https://api.github.com/repos/${ownerRepository}/commits?path=${encodeURIComponent(filePath)}&sha=${encodeURIComponent(branch)}`;
     let response = await fetch(url, fetchOptions);
     let commits: unknown = await response.json();
 
